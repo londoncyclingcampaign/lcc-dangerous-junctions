@@ -162,6 +162,30 @@ st.dataframe(
     hide_index=True
 )
 
+# output data to csv
+csv = (
+    dangerous_junctions[[
+        'junction_rank',
+        'junction_cluster_name',
+        'latitude_cluster',
+        'longitude_cluster',
+        'recency_danger_metric',
+        f'fatal_{casualty_type}_casualties',
+        f'serious_{casualty_type}_casualties',
+        f'slight_{casualty_type}_casualties',
+        'yearly_danger_metrics'
+    ]]
+    .to_csv(index=False)
+    .encode("utf-8")
+)
+st.download_button(
+    label='Download junction data (CSV)',
+    data=csv,
+    type='primary',
+    file_name=f'dangerous_junctions_{casualty_type}.csv',
+    icon=':material/download:',
+)
+
 with st.expander("About this app"):
     col1, col2 = st.columns(2)
 
